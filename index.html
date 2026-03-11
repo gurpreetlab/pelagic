@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>PELAGIC — Depth of Change</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@200;300;400&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div id="cur-dot"></div>
+  <div id="cur-ring"></div>
+  <div id="scroll-bar"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Depth Meter -->
+  <div id="depth-meter">
+    <div class="depth-label">Depth</div>
+    <div class="depth-track">
+      <div class="depth-fill" id="depth-fill"></div>
+    </div>
+    <div class="depth-val" id="depth-val">0m</div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mob-menu" id="mob-menu">
+    <button class="mob-close" id="mob-close">✕</button>
+    <a href="#s-kinetic">About</a>
+    <a href="#s-feat1">Mission</a>
+    <a href="#s-feat2">Research</a>
+    <a href="#s-cta">Join</a>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#s-hero" class="nav-brand">PELA<span>G</span>IC</a>
+    <ul class="nav-links">
+      <li><a href="#s-kinetic">About</a></li>
+      <li><a href="#s-feat1">Mission</a></li>
+      <li><a href="#s-feat2">Research</a></li>
+      <li><a href="#s-stats">Impact</a></li>
+    </ul>
+    <a href="#s-cta" class="nav-cta">Join the Dive</a>
+    <button class="nav-hamburger" id="nav-ham" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section id="s-hero">
+    <p class="hero-pre">Ocean Conservation Initiative — Est. 2019</p>
+    <h1 class="hero-h1">
+      <span class="line">THE</span>
+      <span class="line">DEEP</span>
+      <span class="line">CALLS</span>
+    </h1>
+    <div class="hero-sub-row">
+      <p class="hero-sub">
+        We descend into the unknown to understand, protect, and restore the
+        ocean ecosystems that sustain all life on Earth.
+      </p>
+      <div class="hero-scroll-hint">
+        <div class="scroll-arrow"></div>
+        <span>Scroll to dive</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE 1 -->
+  <div class="marquee-band">
+    <div class="marquee-track">
+      <span class="marquee-item">Ocean Research</span><span class="marquee-item accent">✦</span>
+      <span class="marquee-item">Marine Biology</span><span class="marquee-item accent">✦</span>
+      <span class="marquee-item">Deep Sea Expeditions</span><span class="marquee-item accent">✦</span>
+      <span class="marquee-item">Coral Restoration</span><span class="marquee-item accent">✦</span>
+      <span class="marquee-item">Bioluminescence</span><span class="marquee-item accent">✦</span>
+      <span class="marquee-item">Climate Science</span><span class="marquee-item accent">✦</span>
+      <span class="marquee-item">Ocean Research</span><span class="marquee-item accent">✦</span>
+      <span class="marquee-item">Marine Biology</span><span class="marquee-item accent">✦</span>
+      <span class="marquee-item">Deep Sea Expeditions</span><span class="marquee-item accent">✦</span>
+      <span class="marquee-item">Coral Restoration</span><span class="marquee-item accent">✦</span>
+      <span class="marquee-item">Bioluminescence</span><span class="marquee-item accent">✦</span>
+      <span class="marquee-item">Climate Science</span><span class="marquee-item accent">✦</span>
+    </div>
+  </div>
+
+  <!-- ══ KINETIC ══ -->
+  <section id="s-kinetic">
+    <div class="kinetic-wrap">
+      <h2 class="kinetic-h sr">
+        <span class="stroke">71%</span> of Earth<br />
+        is <span class="hl">ocean</span>.<br />We know less than<br />
+        <span class="stroke">5%</span> of it.
+      </h2>
+      <div class="kinetic-divider sr sr-d1"></div>
+      <p class="kinetic-p sr sr-d2">
+        Every expedition we undertake rewrites what humanity knows about the
+        deep. From hydrothermal vents to midnight zones, the frontier is still
+        wide open.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ STATS ══ -->
+  <section id="s-stats">
+    <div class="stats-grid">
+      <div class="stat-card" data-target="3800">
+        <div class="stat-num">
+          <span class="count">0</span><span class="unit">m</span>
+        </div>
+        <div class="stat-lbl">Average ocean depth</div>
+      </div>
+      <div class="stat-card" data-target="94" style="transition-delay: 0.1s">
+        <div class="stat-num">
+          <span class="count">0</span><span class="unit">%</span>
+        </div>
+        <div class="stat-lbl">Unexplored ocean</div>
+      </div>
+      <div class="stat-card" data-target="228" style="transition-delay: 0.2s">
+        <div class="stat-num">
+          <span class="count">0</span><span class="unit">k</span>
+        </div>
+        <div class="stat-lbl">Known marine species</div>
+      </div>
+      <div class="stat-card" data-target="2" style="transition-delay: 0.3s">
+        <div class="stat-num">
+          <span class="count">0</span><span class="unit">m+</span>
+        </div>
+        <div class="stat-lbl">Species yet undiscovered</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FEATURE 1 ══ -->
+  <section class="feat-section" id="s-feat1">
+    <div class="feat-visual sr">
+      <canvas class="feat-canvas-wrap" id="fc1"></canvas>
+      <div class="feat-big-num">01</div>
+      <div class="feat-overlay-text">
+        <p style="
+              font-size: 11px;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              color: rgba(77, 255, 214, 0.6);
+            ">
+          Pacific Expedition — 2024
+        </p>
+      </div>
+    </div>
+    <div class="feat-text">
+      <span class="feat-tag sr">Deep Dive Program</span>
+      <h3 class="feat-h sr sr-d1">Where <em>light</em><br />never reaches</h3>
+      <p class="feat-p sr sr-d2">
+        Below 1,000 meters, in total darkness, entire ecosystems thrive
+        without sunlight. Our submersibles carry the first human eyes to
+        witness creatures that evolved in complete isolation from the surface
+        world.
+      </p>
+      <ul class="feat-list sr sr-d3">
+        <li>ROV dives reaching 6,000m depth</li>
+        <li>Real-time bioluminescence mapping</li>
+        <li>Species cataloguing &amp; genetic sampling</li>
+        <li>Pressure-adapted camera systems</li>
+      </ul>
+      <a href="#s-cta" class="feat-link sr sr-d4">
+        Explore the program
+        <svg width="20" height="10" viewBox="0 0 20 10" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M0 5h18M13 1l6 4-6 4" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="par-divider">
+    <p class="par-quote sr">
+      "The sea, once it casts its spell, holds one in its net of
+      <strong>wonder</strong> forever."
+    </p>
+  </div>
+
+  <!-- ══ FEATURE 2 ══ -->
+  <section class="feat-section rev" id="s-feat2">
+    <div class="feat-visual sr">
+      <canvas class="feat-canvas-wrap" id="fc2"></canvas>
+      <div class="feat-big-num">02</div>
+      <div class="feat-overlay-text">
+        <p style="
+              font-size: 11px;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              color: rgba(77, 255, 214, 0.6);
+            ">
+          Coral Lab — Great Barrier
+        </p>
+      </div>
+    </div>
+    <div class="feat-text">
+      <span class="feat-tag sr">Restoration Science</span>
+      <h3 class="feat-h sr sr-d1">
+        Regrowing the<br />ocean's <em>rainforests</em>
+      </h3>
+      <p class="feat-p sr sr-d2">
+        Coral reefs cover less than 1% of the ocean floor but support 25% of
+        all marine life. Our coral nursery program has successfully replanted
+        over 40,000 coral fragments across degraded reef systems.
+      </p>
+      <ul class="feat-list sr sr-d3">
+        <li>Heat-resistant coral strain cultivation</li>
+        <li>Micro-fragmentation acceleration</li>
+        <li>3D reef scaffold deployment</li>
+        <li>Long-term bleaching resistance monitoring</li>
+      </ul>
+      <a href="#s-cta" class="feat-link sr sr-d4">
+        See the science
+        <svg width="20" height="10" viewBox="0 0 20 10" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M0 5h18M13 1l6 4-6 4" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ══ MISSION ══ -->
+  <section id="s-mission">
+    <p class="mission-pre sr">Our Commitment</p>
+    <h2 class="mission-h sr sr-d1">
+      Three pillars of <em>deep</em><br />ocean stewardship
+    </h2>
+    <div class="mission-grid">
+      <div class="mission-card sr sr-d1">
+        <span class="mc-icon">🔭</span>
+        <h4 class="mc-h">Explore</h4>
+        <p class="mc-p">
+          Deploying next-generation submersibles and autonomous drones to
+          chart ecosystems no human has ever witnessed, pushing the frontier
+          of biological knowledge.
+        </p>
+      </div>
+      <div class="mission-card sr sr-d2">
+        <span class="mc-icon">🧬</span>
+        <h4 class="mc-h">Understand</h4>
+        <p class="mc-p">
+          Rigorous scientific analysis of specimens, water chemistry, and
+          ecosystem dynamics. Every dive generates data that reshapes our
+          understanding of ocean health.
+        </p>
+      </div>
+      <div class="mission-card sr sr-d3">
+        <span class="mc-icon">🌊</span>
+        <h4 class="mc-h">Protect</h4>
+        <p class="mc-p">
+          Translating research into policy — working with governments and
+          international bodies to establish marine protected areas and enforce
+          sustainable fishing practices.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE 2 -->
+  <div class="marquee-band">
+    <div class="marquee-track" style="animation-direction: reverse; animation-duration: 28s">
+      <span class="marquee-item">Protect the Deep</span><span class="marquee-item accent">◈</span>
+      <span class="marquee-item">Midnight Zone</span><span class="marquee-item accent">◈</span>
+      <span class="marquee-item">Hydrothermal Vents</span><span class="marquee-item accent">◈</span>
+      <span class="marquee-item">Abyssal Plain</span><span class="marquee-item accent">◈</span>
+      <span class="marquee-item">Mesopelagic Zone</span><span class="marquee-item accent">◈</span>
+      <span class="marquee-item">Protect the Deep</span><span class="marquee-item accent">◈</span>
+      <span class="marquee-item">Midnight Zone</span><span class="marquee-item accent">◈</span>
+      <span class="marquee-item">Hydrothermal Vents</span><span class="marquee-item accent">◈</span>
+      <span class="marquee-item">Abyssal Plain</span><span class="marquee-item accent">◈</span>
+      <span class="marquee-item">Mesopelagic Zone</span><span class="marquee-item accent">◈</span>
+    </div>
+  </div>
+
+  <!-- ══ CTA ══ -->
+  <section id="s-cta">
+    <h2 class="cta-h sr">
+      <span>DIVE</span>
+      <span class="stroke-line">DEEPER</span>
+    </h2>
+    <p class="cta-sub sr sr-d1">
+      Join our community of scientists, explorers, and advocates. Every
+      contribution funds another expedition into the unknown.
+    </p>
+    <div class="cta-btns sr sr-d2">
+      <a href="#" class="btn-fill"><span>Join the Mission</span></a>
+      <a href="#s-kinetic" class="btn-out">Learn More</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="ft-brand">PELA<span>G</span>IC</div>
+      <div class="ft-tagline">Depth of Change</div>
+    </div>
+    <ul class="ft-links">
+      <li><a href="#">Research</a></li>
+      <li><a href="#">Expeditions</a></li>
+      <li><a href="#">Donate</a></li>
+      <li><a href="#">Press</a></li>
+    </ul>
+    <p class="ft-copy">© 2025 Pelagic Initiative</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
